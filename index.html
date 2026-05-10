@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Habitat Code Constructor — A Prototype for Habitat for Humanity of Whatcom County</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0d1b2a;
+      --blue:   #1a3a5c;
+      --accent: #e8731a;
+      --gold:   #f5a623;
+      --light:  #f0f4f8;
+      --white:  #ffffff;
+      --green:  #2e7d52;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      min-height: 100vh;
+      background-image:
+        radial-gradient(ellipse at 20% 10%, rgba(26,58,92,0.8) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 90%, rgba(232,115,26,0.15) 0%, transparent 50%);
+      overflow-x: hidden;
+    }
+
+    /* ── Header ── */
+    header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 28px 48px;
+      border-bottom: 3px solid var(--accent);
+      background: rgba(13,27,42,0.95);
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+    .logo-block {
+      width: 52px; height: 52px;
+      background: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px; font-weight: 800;
+      color: var(--white);
+      clip-path: polygon(0 0, 85% 0, 100% 15%, 100% 100%, 15% 100%, 0 85%);
+      flex-shrink: 0;
+    }
+    .header-text h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 26px; font-weight: 800;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--white);
+      line-height: 1;
+    }
+    .header-text p {
+      font-size: 12px; font-weight: 300;
+      color: var(--gold); letter-spacing: 2px;
+      text-transform: uppercase; margin-top: 3px;
+    }
+    .badge {
+      margin-left: auto;
+      background: rgba(232,115,26,0.15);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 2px;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 24px 40px;
+      position: relative;
+    }
+    .hero::before {
+      content: "MIS 432";
+      position: absolute;
+      top: 30px; right: 24px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 180px; font-weight: 800;
+      color: rgba(232,115,26,0.04);
+      letter-spacing: -5px; line-height: 1;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 600;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .hero h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(40px, 7vw, 80px);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      line-height: 0.95;
+      margin-bottom: 20px;
+    }
+    .hero h2 .accent { color: var(--accent); display: inline-block; }
+    .hero h2 .underline {
+      background-image: linear-gradient(transparent 65%, rgba(245,166,35,0.4) 65%);
+    }
+    .hero-sub {
+      font-size: 18px; font-weight: 300;
+      color: rgba(255,255,255,0.7);
+      max-width: 680px; line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    /* ── Section common ── */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 60px 24px;
+    }
+    .section-tag {
+      display: inline-block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--accent);
+      padding-left: 16px;
+      border-left: 3px solid var(--accent);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(32px, 4.5vw, 48px);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      line-height: 1.05;
+      margin-bottom: 28px;
+    }
+
+    /* ── Problem section ── */
+    .problem-section {
+      background: rgba(255,255,255,0.02);
+      border-top: 1px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      max-width: none;
+      padding-left: 0; padding-right: 0;
+    }
+    .problem-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    @media (max-width: 800px) {
+      .problem-grid { grid-template-columns: 1fr; gap: 36px; }
+    }
+    .problem-text p {
+      font-size: 16px; font-weight: 300;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.75;
+      margin-bottom: 18px;
+    }
+    .problem-text strong {
+      color: var(--white); font-weight: 600;
+    }
+    .problem-text .highlight {
+      color: var(--gold); font-weight: 500;
+    }
+
+    .pain-points {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .pain-card {
+      background: rgba(13,27,42,0.6);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-left: 4px solid var(--accent);
+      padding: 22px 24px;
+      display: flex; gap: 18px; align-items: flex-start;
+    }
+    .pain-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 28px; font-weight: 800;
+      color: var(--accent);
+      line-height: 1; flex-shrink: 0;
+      width: 36px;
+    }
+    .pain-card h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 17px; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .pain-card p {
+      font-size: 14px; font-weight: 300;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.55;
+    }
+
+    /* ── Solution / How it works ── */
+    .solution-flow {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 30px;
+      position: relative;
+    }
+    @media (max-width: 800px) {
+      .solution-flow { grid-template-columns: 1fr; }
+    }
+    .flow-step {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 26px;
+      position: relative;
+    }
+    .flow-step::before {
+      content: attr(data-step);
+      position: absolute;
+      top: -14px; left: 20px;
+      background: var(--accent);
+      color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 2px;
+      padding: 4px 12px;
+      text-transform: uppercase;
+    }
+    .flow-step h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 19px; font-weight: 700;
+      text-transform: uppercase;
+      margin: 6px 0 10px;
+      letter-spacing: 0.5px;
+    }
+    .flow-step p {
+      font-size: 14px; font-weight: 300;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.6;
+    }
+
+    /* ── Tool section ── */
+    .tool-section {
+      background:
+        linear-gradient(180deg, transparent 0%, rgba(232,115,26,0.04) 100%);
+    }
+
+    .input-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-top: 3px solid var(--accent);
+      padding: 32px;
+      margin-bottom: 36px;
+    }
+    label {
+      display: block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 10px;
+    }
+    textarea {
+      width: 100%;
+      background: rgba(13,27,42,0.8);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 2px;
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      font-size: 15px; font-weight: 300;
+      padding: 16px 18px;
+      resize: vertical; min-height: 110px;
+      transition: border-color 0.2s, background 0.2s;
+      line-height: 1.5;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: rgba(13,27,42,1);
+    }
+    textarea::placeholder { color: rgba(255,255,255,0.25); }
+
+    .btn {
+      margin-top: 18px;
+      width: 100%;
+      background: var(--accent);
+      color: var(--white);
+      border: none; cursor: pointer;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 17px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 16px 32px;
+      transition: background 0.2s, transform 0.1s;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .btn:hover:not(:disabled) { background: #d46210; transform: translateY(-1px); }
+    .btn:active:not(:disabled) { transform: translateY(0); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .examples {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-top: 20px;
+    }
+    .example-chip {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.7);
+      font-size: 12px; font-weight: 400;
+      padding: 6px 12px; border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .example-chip:hover {
+      background: rgba(232,115,26,0.15);
+      border-color: var(--accent);
+      color: var(--white);
+    }
+
+    /* ── Results ── */
+    #results { display: none; }
+    .results-header {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 16px;
+    }
+
+    .result-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-left: 4px solid var(--accent);
+      padding: 24px 28px;
+      margin-bottom: 14px;
+      display: flex; gap: 20px; align-items: flex-start;
+      animation: fadeUp 0.35s ease both;
+    }
+    .result-card:nth-child(2) { animation-delay: 0.08s; border-left-color: rgba(232,115,26,0.55); }
+    .result-card:nth-child(3) { animation-delay: 0.16s; border-left-color: rgba(232,115,26,0.25); }
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(12px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    .rank-badge {
+      width: 42px; height: 42px; flex-shrink: 0;
+      background: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 20px; font-weight: 800;
+      color: var(--white);
+    }
+    .result-card:nth-child(2) .rank-badge { background: rgba(232,115,26,0.55); }
+    .result-card:nth-child(3) .rank-badge { background: rgba(232,115,26,0.25); }
+
+    .result-body { flex: 1; min-width: 0; }
+    .result-top {
+      display: flex; align-items: baseline;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 6px;
+    }
+    .result-code {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px; font-weight: 800;
+      color: var(--white); letter-spacing: 0.5px;
+    }
+    .result-category {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 15px; font-weight: 600; letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+    .confidence-pill {
+      font-size: 11px; font-weight: 600; letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 10px; border-radius: 2px;
+      margin-left: auto;
+    }
+    .conf-high   { background: rgba(46,125,82,0.25);  color: #4ade80; border: 1px solid rgba(46,125,82,0.5);  }
+    .conf-medium { background: rgba(245,166,35,0.15); color: var(--gold); border: 1px solid rgba(245,166,35,0.4); }
+    .conf-low    { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.4); border: 1px solid rgba(255,255,255,0.12); }
+
+    .result-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .result-card:nth-child(2) .result-label { color: rgba(232,115,26,0.75); }
+    .result-card:nth-child(3) .result-label { color: rgba(255,255,255,0.3); }
+
+    .result-reason {
+      font-size: 14px; font-weight: 300;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.6;
+    }
+
+    .tip-bar {
+      margin-top: 20px;
+      background: rgba(245,166,35,0.08);
+      border: 1px solid rgba(245,166,35,0.2);
+      padding: 12px 18px;
+      font-size: 13px; color: rgba(255,255,255,0.5);
+      line-height: 1.5;
+    }
+    .tip-bar strong { color: var(--gold); }
+
+    #error-box {
+      display: none;
+      background: rgba(200,50,50,0.1);
+      border: 1px solid rgba(200,50,50,0.4);
+      color: #f87171;
+      padding: 16px 20px;
+      font-size: 14px; line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    /* ── Code reference ── */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .ref-item {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 20px;
+      transition: all 0.2s;
+    }
+    .ref-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .ref-item .ref-code {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 28px; font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .ref-item .ref-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px; font-weight: 600;
+      color: var(--white);
+      margin: 6px 0 8px;
+      text-transform: uppercase; letter-spacing: 1px;
+    }
+    .ref-item .ref-desc {
+      font-size: 13px; font-weight: 300;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.5;
+    }
+
+    /* ── Disclaimer ── */
+    .disclaimer {
+      max-width: 1100px;
+      margin: 40px auto 0;
+      padding: 0 24px;
+    }
+    .disclaimer-inner {
+      background: rgba(255,255,255,0.03);
+      border: 1px dashed rgba(255,255,255,0.15);
+      padding: 20px 24px;
+      font-size: 13px; font-weight: 300;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.6;
+    }
+    .disclaimer-inner strong { color: var(--gold); font-weight: 600; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 40px 24px;
+      margin-top: 40px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 1px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      line-height: 1.8;
+    }
+    footer .footer-name {
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-block">HCC</div>
+  <div class="header-text">
+    <h1>Habitat Code Constructor</h1>
+    <p>Habitat for Humanity of Whatcom County</p>
+  </div>
+  <div class="badge">Prototype</div>
+</header>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">MIS 432 — AI in Business</div>
+    <h2>
+      <span class="underline">Coding Construction</span><br/>
+      Spending<br/>
+      Made <span class="accent">Simple.</span>
+    </h2>
+    <p class="hero-sub">
+      A prototype tool that suggests the right job/project code in seconds —
+      so invoices get coded correctly, paid on time, and recorded cleanly in
+      QuickBooks.
+    </p>
+  </div>
+</div>
+
+<!-- ── PROBLEM ── -->
+<section class="problem-section">
+  <div class="problem-inner">
+    <div class="section-tag">The Problem</div>
+    <h3 class="section-title">Two Sets of Codes,<br/>One Bottleneck.</h3>
+
+    <div class="problem-grid">
+      <div class="problem-text">
+        <p>
+          I work as the <strong>bookkeeping assistant at Habitat for Humanity
+          in Whatcom County</strong>. Before any expense gets entered into
+          QuickBooks, our construction team has to code their spending based
+          on the project or job they're completing.
+        </p>
+        <p>
+          The trouble is that <span class="highlight">the codes the construction
+          team uses don't always line up with the codes bookkeeping has on
+          hand</span>. When the lists drift apart, two things happen — and
+          neither is good for the organization.
+        </p>
+        <p>
+          Expenses get <strong>miscoded</strong>, which throws off project-level
+          financial reporting. Or coding takes so long that
+          <strong>invoices miss their due dates</strong> before bookkeeping
+          can even enter them. Both outcomes cost the affiliate money and
+          erode trust with vendors.
+        </p>
+      </div>
+
+      <div class="pain-points">
+        <div class="pain-card">
+          <div class="pain-num">01</div>
+          <div>
+            <h4>Mismatched Code Lists</h4>
+            <p>Construction and bookkeeping work from slightly different code
+               sheets, so the same expense can be labeled two ways.</p>
+          </div>
+        </div>
+        <div class="pain-card">
+          <div class="pain-num">02</div>
+          <div>
+            <h4>Miscoded Expenses</h4>
+            <p>When codes get assigned incorrectly, project budgets stop
+               reflecting reality and reports require manual cleanup.</p>
+          </div>
+        </div>
+        <div class="pain-card">
+          <div class="pain-num">03</div>
+          <div>
+            <h4>Late Invoice Entry</h4>
+            <p>Slow coding means invoices sit in limbo and sometimes go
+               past due before they ever reach QuickBooks.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SOLUTION ── -->
+<section>
+  <div class="section-tag">The Solution</div>
+  <h3 class="section-title">A Shared Coding Tool<br/>For Both Teams.</h3>
+  <p style="font-size: 16px; color: rgba(255,255,255,0.7); max-width: 720px; line-height: 1.7;">
+    Habitat Code Constructor takes a plain-language description of any
+    purchase or service and recommends the top three matching job/project
+    codes. By pulling everyone's recommendations from a single source of
+    truth, construction and bookkeeping stay aligned automatically.
+  </p>
+
+  <div class="solution-flow">
+    <div class="flow-step" data-step="Step 01">
+      <h4>Describe</h4>
+      <p>The construction team types what they bought or what service was
+         performed — no code memorization needed.</p>
+    </div>
+    <div class="flow-step" data-step="Step 02">
+      <h4>Match</h4>
+      <p>The tool scans the description against the official code list and
+         ranks the three most likely matches by confidence.</p>
+    </div>
+    <div class="flow-step" data-step="Step 03">
+      <h4>Apply</h4>
+      <p>The user picks the best fit. Bookkeeping gets a coded invoice
+         that's ready to enter into QuickBooks before its due date.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── TOOL ── -->
+<section class="tool-section" id="try-it">
+  <div class="section-tag">Try The Prototype</div>
+  <h3 class="section-title">Test It Yourself.</h3>
+  <p style="font-size: 16px; color: rgba(255,255,255,0.7); max-width: 720px; line-height: 1.7; margin-bottom: 36px;">
+    Describe a purchase or service in your own words. The prototype will
+    return the top three job/project codes that match — ranked from best
+    to least likely.
+  </p>
+
+  <div class="input-card">
+    <label for="desc-input">Describe your purchase or service</label>
+    <textarea
+      id="desc-input"
+      placeholder="e.g. Bought a box of ceramic floor tiles and a bag of grout for the bathroom..."></textarea>
+    <button class="btn" id="submit-btn" onclick="submitDescription()">
+      <span class="btn-text">&#9654;&nbsp; Find Job Codes</span>
+    </button>
+
+    <div class="examples">
+      <span style="font-size:11px; color:rgba(255,255,255,0.4); letter-spacing:1.5px; text-transform:uppercase; margin-right:6px; align-self:center;">Try:</span>
+      <span class="example-chip" onclick="useExample('Bought new shingles and underlayment to fix the roof')">Roof repair</span>
+      <span class="example-chip" onclick="useExample('Plumber installed a tankless water heater')">Water heater</span>
+      <span class="example-chip" onclick="useExample('Purchased a refrigerator and paid for delivery')">Fridge delivery</span>
+      <span class="example-chip" onclick="useExample('Box of vinyl plank flooring and adhesive')">Vinyl flooring</span>
+    </div>
+  </div>
+
+  <div id="error-box"></div>
+
+  <div id="results">
+    <div class="results-header">Top 3 Job / Project Code Matches</div>
+    <div id="cards-container"></div>
+    <div class="tip-bar">
+      <strong>Tip:</strong> Use the <strong>#1 Best Match</strong> unless a supervisor advises otherwise.
+      If none of the codes seem right, please check with bookkeeping before submitting.
+    </div>
+  </div>
+</section>
+
+<!-- ── REFERENCE ── -->
+<section>
+  <div class="section-tag">Reference</div>
+  <h3 class="section-title">The Four Prototype Codes.</h3>
+  <p style="font-size: 16px; color: rgba(255,255,255,0.7); max-width: 720px; line-height: 1.7;">
+    This prototype uses a simplified four-code list. A production version
+    would pull from Habitat for Humanity of Whatcom County's full coding
+    structure as agreed on by both construction and bookkeeping.
+  </p>
+
+  <div class="ref-grid">
+    <div class="ref-item">
+      <div class="ref-code">01-100</div>
+      <div class="ref-name">Roofing</div>
+      <div class="ref-desc">Shingles, gutters, flashing, roof decking, vents, and roofing labor.</div>
+    </div>
+    <div class="ref-item">
+      <div class="ref-code">02-100</div>
+      <div class="ref-name">Plumbing</div>
+      <div class="ref-desc">Pipes, faucets, toilets, water heaters, drains, and plumber services.</div>
+    </div>
+    <div class="ref-item">
+      <div class="ref-code">03-100</div>
+      <div class="ref-name">Flooring</div>
+      <div class="ref-desc">Hardwood, vinyl, carpet, tile, subfloor, grout, and floor installation.</div>
+    </div>
+    <div class="ref-item">
+      <div class="ref-code">04-100</div>
+      <div class="ref-name">Appliances</div>
+      <div class="ref-desc">Refrigerators, stoves, dishwashers, washers, dryers, and microwaves.</div>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    <div class="disclaimer-inner">
+      <strong>About this prototype:</strong> This live demo runs entirely in
+      the browser using keyword matching, so it can be hosted as a static
+      site. The full version uses the Anthropic Claude API for natural
+      language understanding, which handles vague or unusual descriptions
+      more flexibly than keyword matching alone.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">Habitat Code Constructor</div>
+  <div>MIS 432: AI in Business · Western Washington University</div>
+  <div>Built for Habitat for Humanity of Whatcom County</div>
+</footer>
+
+<script>
+  // ── Job code reference list ──
+  const CODE_KEYWORDS = {
+    "01-100": {
+      category: "Roofing",
+      keywords: [
+        "shingle", "shingles", "tile", "tiles", "metal panel", "metal roof",
+        "underlayment", "gutter", "gutters", "downspout", "downspouts",
+        "flashing", "ridge vent", "soffit vent", "roof deck", "roof decking",
+        "plywood roof", "roof repair", "roof inspection", "roofing", "roof",
+        "waterproof membrane", "ice shield", "drip edge", "fascia",
+        "eave", "pitch", "attic vent", "skylight", "chimney flashing"
+      ]
+    },
+    "02-100": {
+      category: "Plumbing",
+      keywords: [
+        "pipe", "pipes", "copper pipe", "pvc pipe", "pex", "tubing",
+        "faucet", "faucets", "sink", "sinks", "shut-off valve", "valve",
+        "toilet", "toilets", "flapper", "toilet seat",
+        "shower", "bathtub", "tub", "showerhead", "shower head",
+        "water heater", "tankless", "drain", "p-trap", "trap",
+        "plumbing", "plumber", "sewer", "sewage", "water line",
+        "supply line", "elbow fitting", "coupling", "shut off",
+        "garbage disposal"
+      ]
+    },
+    "03-100": {
+      category: "Flooring",
+      keywords: [
+        "hardwood", "laminate", "engineered wood", "vinyl plank", "vinyl tile",
+        "vinyl", "carpet", "carpet padding", "padding", "ceramic tile",
+        "porcelain tile", "floor tile", "subfloor", "osb board",
+        "floor adhesive", "adhesive", "grout", "flooring", "floor",
+        "wood floor", "tile floor", "plank", "luxury vinyl", "lvp",
+        "lvt", "bamboo", "cork", "floor removal",
+        "baseboard", "floor transition", "threshold", "tack strip"
+      ]
+    },
+    "04-100": {
+      category: "Appliances",
+      keywords: [
+        "refrigerator", "fridge", "freezer", "stove", "oven", "range",
+        "gas range", "electric range", "dishwasher", "washing machine",
+        "washer", "dryer", "microwave", "built-in microwave",
+        "range hood", "exhaust fan", "hood vent", "appliance",
+        "appliances", "delivery", "haul away", "haul-away",
+        "cooktop", "stovetop", "wall oven", "ice maker"
+      ]
+    }
+  };
+
+  // ── Scoring ──
+  function scoreDescription(description) {
+    const lower = description.toLowerCase();
+    const scores = [];
+
+    for (const code in CODE_KEYWORDS) {
+      const data = CODE_KEYWORDS[code];
+      const matched = [];
+      for (const keyword of data.keywords) {
+        const escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const pattern = new RegExp('\\b' + escaped + '\\b', 'i');
+        if (pattern.test(lower)) {
+          matched.push(keyword);
+        }
+      }
+      scores.push({
+        code: code,
+        category: data.category,
+        matchedKeywords: matched,
+        score: matched.length
+      });
+    }
+
+    scores.sort((a, b) => b.score - a.score);
+    return scores;
+  }
+
+  function getConfidence(score) {
+    if (score >= 3) return "High";
+    if (score === 2) return "Medium";
+    return "Low";
+  }
+
+  function buildReason(rank, entry) {
+    const matched = entry.matchedKeywords;
+    const category = entry.category;
+    const score = entry.score;
+
+    if (score === 0) {
+      return `No direct ${category.toLowerCase()}-related keywords were found, but this code is listed as a fallback option. Check with bookkeeping if you are unsure.`;
+    }
+
+    const display = matched.slice(0, 3).map(k => `"${k}"`).join(", ");
+    const extra = matched.length > 3 ? ` (and ${matched.length - 3} more)` : "";
+
+    if (rank === 1) {
+      return `Your description most closely matches ${category} based on the word(s): ${display}${extra}.`;
+    } else if (rank === 2) {
+      return `Your description also contains some ${category.toLowerCase()}-related terms: ${display}${extra}. This could apply if the purchase spans multiple categories.`;
+    } else {
+      return `A ${category.toLowerCase()} connection is possible but unlikely. Matched term(s): ${display}${extra}. Confirm with bookkeeping before using this code.`;
+    }
+  }
+
+  function getJobCodes(userDescription) {
+    const ranked = scoreDescription(userDescription);
+    const top3 = ranked.slice(0, 3);
+    const labels = ["Best Match", "Possible Match", "Unlikely Match"];
+
+    return top3.map((entry, i) => ({
+      rank: String(i + 1),
+      label: labels[i],
+      code: entry.code,
+      category: entry.category,
+      confidence: getConfidence(entry.score),
+      reason: buildReason(i + 1, entry)
+    }));
+  }
+
+  // ── UI handlers ──
+  function submitDescription() {
+    const input = document.getElementById("desc-input").value.trim();
+    const errorBox = document.getElementById("error-box");
+    const resultsDiv = document.getElementById("results");
+
+    errorBox.style.display = "none";
+    resultsDiv.style.display = "none";
+
+    if (!input) {
+      errorBox.textContent = "Please enter a description before submitting.";
+      errorBox.style.display = "block";
+      return;
+    }
+
+    const results = getJobCodes(input);
+    renderResults(results);
+  }
+
+  function renderResults(results) {
+    const container = document.getElementById("cards-container");
+    const resultsDiv = document.getElementById("results");
+    container.innerHTML = "";
+
+    results.forEach(r => {
+      const confClass = r.confidence === "High" ? "conf-high"
+                      : r.confidence === "Medium" ? "conf-medium"
+                      : "conf-low";
+      container.innerHTML += `
+        <div class="result-card">
+          <div class="rank-badge">#${r.rank}</div>
+          <div class="result-body">
+            <div class="result-label">${r.label}</div>
+            <div class="result-top">
+              <span class="result-code">${r.code}</span>
+              <span class="result-category">${r.category}</span>
+              <span class="confidence-pill ${confClass}">${r.confidence}</span>
+            </div>
+            <div class="result-reason">${r.reason}</div>
+          </div>
+        </div>`;
+    });
+
+    resultsDiv.style.display = "block";
+    resultsDiv.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function useExample(text) {
+    document.getElementById("desc-input").value = text;
+    document.getElementById("desc-input").focus();
+  }
+
+  document.getElementById("desc-input").addEventListener("keydown", function(e) {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      submitDescription();
+    }
+  });
+</script>
+</body>
+</html>
